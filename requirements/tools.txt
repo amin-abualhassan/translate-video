@@ -1,0 +1,2 @@
+# Tools venv ("tools"): downloads. Any Python >= 3.10.
+yt-dlp==2026.10.26

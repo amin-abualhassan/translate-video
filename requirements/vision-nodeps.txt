@@ -1,0 +1,2 @@
+easyocr==1.7.2
+simple-lama-inpainting==0.1.2

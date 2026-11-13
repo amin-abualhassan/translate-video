@@ -1,0 +1,27 @@
+# Vision/audio venv ("vision"): Demucs, EasyOCR, LaMa, OpenCV, loudness, fonts. Python 3.11.
+# torch wheels: --index-url https://download.pytorch.org/whl/cu128 (RTX 50-series needs cu128+); CPU fallback: whl/cpu
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+numpy==2.4.6
+scipy==1.17.1
+opencv-python==5.0.0.93
+pillow==12.3.0
+demucs==4.1.0
+soundfile==0.14.0
+librosa==0.11.0
+pyloudnorm==0.2.0
+langdetect==1.0.9
+fonttools==4.68.0
+python-bidi==0.6.12
+scikit-image==0.26.0
+shapely==2.2.0
+pyclipper==1.4.0
+ninja==1.13.2
+imageio==2.38.1
+tifffile==2026.3.3
+pyyaml==6.0.3
+tqdm==4.70.1
+# installed with --no-deps (their pins would downgrade numpy/opencv/pillow):
+#   easyocr==1.7.2
+#   simple-lama-inpainting==0.1.2

@@ -1,0 +1,23 @@
+# secrets
+.env
+*.env
+.env.*
+# media, models, venvs, caches, jobs
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*venv*/
+.venv/
+__pycache__/
+*.pyc
+*_translation/
+dist/

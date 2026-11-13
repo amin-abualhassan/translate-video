@@ -1,0 +1,18 @@
+{
+  "hyperframes": "0.8.69",
+  "node_min": 22,
+  "python_venvs": "3.11",
+  "torch": "2.8.0",
+  "torch_cuda": "cu128",
+  "whisperx": "3.8.6",
+  "demucs": "4.1.0",
+  "easyocr": "1.7.2",
+  "simple-lama-inpainting": "0.1.2",
+  "yt-dlp": "2026.10.26",
+  "models": {
+    "whisper": "large-v3 (Systran/faster-whisper-large-v3)",
+    "demucs": "htdemucs",
+    "lama": "big-lama.pt (simple-lama-inpainting v0.1.0 release)",
+    "easyocr": "craft_mlt_25k + per-script recognisers (latin_g2, english_g2, cyrillic_g2, arabic, ...)"
+  }
+}

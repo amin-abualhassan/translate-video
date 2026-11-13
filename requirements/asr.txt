@@ -1,0 +1,14 @@
+# WhisperX venv ("asr"): transcription, alignment, TTS round-trip verification. Python 3.11.
+# torch wheels: --index-url https://download.pytorch.org/whl/cu128 (RTX 50-series needs cu128+); CPU fallback: whl/cpu
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+whisperx==3.8.6
+faster-whisper==1.2.1
+ctranslate2==4.8.2
+pyannote-audio==4.0.7
+transformers==4.57.6
+numpy==2.4.6
+pandas==3.0.6
+nltk==3.10.3
+onnxruntime==1.30.0

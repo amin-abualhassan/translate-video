@@ -1,0 +1,5 @@
+All bundled fonts are from Google Fonts under the SIL Open Font License 1.1 (free to use, embed and
+redistribute; see the OFL-*.txt files and https://openfontlicense.org):
+  Anton (Vernon Adams), EB Garamond (Georg Duffner, Octavio Pardo), Cairo (Mohamed Gaber, Accademia di Belle Arti
+  di Urbino), Sofia Sans Extra Condensed (Lettersoup, Botio Nikoltchev, Ani Petrova).
+gsap.min.js: GSAP 3.14.2, standard no-charge license (https://gsap.com/standard-license).
