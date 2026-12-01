@@ -1,0 +1,17 @@
+{
+  "name": "amin-abualhassan",
+  "owner": {
+    "name": "Amin Abu Alhassan",
+    "url": "https://github.com/amin-abualhassan"
+  },
+  "description": "Claude Code plugins by Amin Abu Alhassan",
+  "plugins": [
+    {
+      "name": "translate-video",
+      "source": "./",
+      "description": "Translate a video fully into another language: ElevenLabs dub plus every on-screen text and caption replaced in place.",
+      "category": "media",
+      "tags": ["video", "translation", "dubbing"]
+    }
+  ]
+}
