@@ -1,21 +1,45 @@
-# translate-video (Claude Code skill)
+# translate-video (Claude Code skill and plugin)
 
 `/translate-video <video-file-or-url> <language> [env=…] [voice=…] [out=…]` produces the same video fully translated:
-an ElevenLabs dub, with every on-screen text and caption replaced in place. Everything runs locally except
-ElevenLabs (script text only). See `SKILL.md` for the workflow and `reference/` for the details.
+an ElevenLabs dub, with every on-screen text and caption replaced in place. Same footage, cuts, length, music and
+layout. Everything runs locally except ElevenLabs, which receives only the translated script text. See `SKILL.md` for
+the workflow and `reference/` for the details.
 
-## Install (this laptop)
+## What it does
 
-The repo is the source of truth: `C:\Users\Vector\skills\translate-video`. Claude Code loads it through a junction,
-so edits take effect immediately:
+- **Speech:** downloads or ingests the video, transcribes it with WhisperX, separates voice from music with Demucs,
+  translates the script, dubs it with an ElevenLabs voice (never a clone of the speaker), re-transcribes every dubbed
+  line to check it, and mixes it back over the original music.
+- **On-screen text:** finds every caption and title with OCR, removes it with LaMa inpainting, and sets it again in the
+  target language with matching position, colours and fonts (including right-to-left scripts).
+- **Judgement steps:** Claude does the parts that need judgement (the text inventory, the translation, the voice review
+  and the visual QA) at fixed checkpoints; scripts do everything else and log every decision.
+- **Safety rails:** a credit estimate and cap before any paid step, one heavy process at a time, disk and RAM checks, and
+  a content-hash cache so a second language reuses the transcript, stems and clean plate.
 
-```powershell
-cmd /c mklink /J "$env:USERPROFILE\.claude\skills\translate-video" "C:\Users\Vector\skills\translate-video"
-python "$env:USERPROFILE\.claude\skills\translate-video\scripts\setup.py" --check   # or without --check to build
+Built and tested on Windows with an NVIDIA RTX 50-series GPU. It also runs on CPU, slowly.
+
+## Install
+
+### As a Claude Code plugin
+
+```
+/plugin marketplace add amin-abualhassan/translate-video
+/plugin install translate-video@amin-abualhassan
 ```
 
-On another Windows machine: clone the repo, create the same junction (or copy the folder to
-`%USERPROFILE%\.claude\skills\translate-video`), then run `python scripts\setup.py`.
+Then ask Claude to translate a video. On first use the skill runs `scripts/setup.py --check` and tells you if the
+environment still needs building.
+
+### As a personal skill
+
+Clone the repo to `%USERPROFILE%\.claude\skills\translate-video` (or clone it anywhere and link that folder to it with
+`cmd /c mklink /J`, so edits take effect at once), then build the environment:
+
+```powershell
+python "$env:USERPROFILE\.claude\skills\translate-video\scripts\setup.py"   # add --check to only verify
+```
+
 - It builds three venvs under `%USERPROFILE%\.cache\translate-video\`: vision, asr and tools (Python 3.11 via uv;
   torch cu128 for RTX 50-series).
 - It downloads WhisperX large-v3, Demucs, LaMa and EasyOCR (≈ 6 GB).
@@ -28,8 +52,7 @@ the video, in the current folder, or in `%USERPROFILE%\.config\translate-video\.
 ## Update
 
 ```powershell
-cd C:\Users\Vector\skills\translate-video
-git pull                       # or edit + commit here; the junction makes changes live at once
+git pull
 python scripts\setup.py --check
 ```
 - Pins live in `requirements/` (`versions.json`, `*.txt`). After changing a pin, run
@@ -41,8 +64,8 @@ python scripts\setup.py --check
 
 claude.ai → Settings → Capabilities → Skills → Upload skill → `dist\translate-video.zip`. The zip holds the
 `translate-video/` folder with `SKILL.md` at its root.
-- On claude.ai the skill runs in Anthropic's sandbox: no local GPU, no access to your files or this machine's
-  venvs, and network rules that may block ElevenLabs/yt-dlp.
+- On claude.ai the skill runs in Anthropic's sandbox: no local GPU, no access to your files, and network rules that
+  may block ElevenLabs/yt-dlp.
 - There it is mainly useful for planning and translating scripts. Full renders need Claude Code on a machine
   where `setup.py --check` passes.
 
