@@ -1,0 +1,12 @@
+{
+  "name": "translate-video",
+  "displayName": "Translate Video",
+  "version": "1.0.0",
+  "description": "Translate a video fully into another language: an ElevenLabs dub, with every on-screen text and caption removed and set again in place. Runs locally with ffmpeg, WhisperX, Demucs, LaMa and EasyOCR.",
+  "author": {
+    "name": "Amin Abu Alhassan",
+    "url": "https://github.com/amin-abualhassan"
+  },
+  "repository": "https://github.com/amin-abualhassan/translate-video",
+  "keywords": ["video", "translation", "dubbing", "localisation", "elevenlabs", "whisperx", "ocr"]
+}
